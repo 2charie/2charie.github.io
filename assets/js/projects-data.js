@@ -1071,17 +1071,6 @@ window.PORTFOLIO = {
           ]
         },
         {
-          title: '서비스 구성도',
-          content: [{
-            type: 'cultivationArchitecture',
-            sensor: { title: '센서 EC2', text: '온도·습도·물 부족 데이터 생성' },
-            ingestion: '5초마다 HTTP POST\n(프라이빗 IP)',
-            monitor: { title: '모니터링 EC2', text: 'Flask · 수신·이상 판정\nSQLite 저장\n측정값·설정·알림' },
-            polling: '2초마다 API 조회',
-            browser: { title: '웹 브라우저', text: '현재 상태·추이·알림 이력' }
-          }]
-        },
-        {
           title: '데이터 처리 흐름',
           content: [
             {

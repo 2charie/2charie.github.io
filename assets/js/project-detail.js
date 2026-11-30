@@ -29,13 +29,6 @@
      if(analyticsBlock != null) return analyticsBlock;
      const policyBlock = window.PolicyUI?.renderBlock(block);
      if(policyBlock != null) return policyBlock;
-     if(block.type === 'cultivationArchitecture') {
-       const node = ({title, text}) => '<div class="cultivation-node"><h3>' + escape(title) + '</h3><p>' + escape(text) + '</p></div>';
-       return '<div class="cultivation-architecture"><div class="cultivation-vpc" role="group" aria-label="AWS VPC">' +
-         '<p class="cultivation-boundary" aria-hidden="true">AWS VPC</p>' + node(block.sensor) +
-         '<p class="cultivation-connection"><span>' + escape(block.ingestion) + '</span></p>' + node(block.monitor) + '</div>' +
-         '<p class="cultivation-connection is-polling">' + escape(block.polling) + '</p>' + node(block.browser) + '</div>';
-     }
      const planningBlock = window.PlanningUI?.renderBlock(block);
      if(planningBlock != null) return planningBlock;
      if(block.type === 'finding') return '<section class="research-finding"><h3>' + escape(block.title) + '</h3>' + blocks(block.content) + '</section>';
