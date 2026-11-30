@@ -45,3 +45,119 @@
     line-height: var(--space-5);
   }
 }
+.cultivation-architecture,
+.cultivation-vpc {
+  display: grid;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cultivation-architecture {
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 148px);
+}
+
+.cultivation-vpc {
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.4fr);
+  padding: var(--space-3);
+  border: 1px dashed #a9a69c;
+  border-radius: var(--radius-card);
+}
+
+.cultivation-boundary {
+  grid-column: 1 / -1;
+  color: #466357;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.cultivation-node {
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.cultivation-node h3 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-body);
+}
+
+.cultivation-node p,
+.cultivation-connection {
+  color: #514f48;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.cultivation-connection {
+  text-align: center;
+}
+
+.cultivation-connection::before {
+  display: block;
+  color: #466357;
+  content: '→' / '';
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cultivation-connection.is-polling::before {
+  content: '←' / '';
+}
+
+@media (max-width: 767px) {
+  .cultivation-architecture {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+
+  .cultivation-vpc {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.4fr);
+    gap: var(--space-1);
+    padding: var(--space-2);
+  }
+
+  .cultivation-boundary {
+    line-height: 1.3;
+  }
+
+  .cultivation-node {
+    padding: var(--space-2);
+  }
+
+  .cultivation-architecture > .cultivation-node {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .cultivation-architecture > .cultivation-node h3 {
+    margin-bottom: 0;
+  }
+
+  .cultivation-vpc .cultivation-connection {
+    display: contents;
+  }
+
+  .cultivation-vpc .cultivation-connection::before {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .cultivation-vpc .cultivation-connection span {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    white-space: normal;
+  }
+
+  .cultivation-connection.is-polling {
+    white-space: normal;
+  }
+
+  .cultivation-connection.is-polling::before {
+    display: inline;
+    margin-right: var(--space-1);
+    content: '↑' / '';
+  }
+}

@@ -1072,14 +1072,14 @@ window.PORTFOLIO = {
         },
         {
           title: '서비스 구성도',
-          content: [
-            {
-              type: 'image',
-              src: 'assets/images/projects/aws-cultivation-architecture.svg',
-              alt: '동일 AWS VPC 안에서 센서 EC2가 Python으로 생성한 데이터를 프라이빗 IP의 HTTP API로 모니터링 EC2에 보냅니다. 모니터링 서버는 Nginx, Gunicorn, Flask로 요청과 이상 상태를 처리하고 측정값·설정·알림을 SQLite에 저장합니다. 웹 브라우저는 API를 조회해 대시보드를 갱신합니다.'
-            },
-            { type: 'link', href: 'assets/images/projects/aws-cultivation-architecture.svg', label: '서비스 구성도 크게 보기' }
-          ]
+          content: [{
+            type: 'cultivationArchitecture',
+            sensor: { title: '센서 EC2', text: '온도·습도·물 부족 데이터 생성' },
+            ingestion: '5초마다 HTTP POST\n(프라이빗 IP)',
+            monitor: { title: '모니터링 EC2', text: 'Flask · 수신·이상 판정\nSQLite 저장\n측정값·설정·알림' },
+            polling: '2초마다 API 조회',
+            browser: { title: '웹 브라우저', text: '현재 상태·추이·알림 이력' }
+          }]
         },
         {
           title: '데이터 처리 흐름',
