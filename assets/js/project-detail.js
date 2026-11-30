@@ -77,11 +77,16 @@
    {title:'결과 및 성과',content:project.results},
    {title:'회고',content:project.reflection}
  ];
- const sections = sectionData.map(({title,content}) => {
-   const body = blocks(content);
+ const imageMarkup = project.image ? image(project,'detail-cover') + (project.placeholder ? '<span class="placeholder-label" aria-hidden="true">PROJECT IMAGE</span>' : '') : '';
+ const imageSection = sectionData.find(section => section.title === project.imageSection);
+ const headerImage = imageMarkup && !imageSection ? '<div class="detail-placeholder">' + imageMarkup + '</div>' : '';
+ const sections = sectionData.map(section => {
+   const {title,content} = section;
+   const sectionImage = imageMarkup && section === imageSection ? '<figure class="detail-placeholder">' + imageMarkup + '</figure>' : '';
+   const body = sectionImage + blocks(content);
    return body ? '<section class="detail-section"><h2>' + escape(title) + '</h2>' + body + '</section>' : '';
  }).join('');
  const neighbor = (item,label) => item ? '<a href="detail.html?id=' + encodeURIComponent(item.id) + '"><small>' + label + '</small>' + escape(item.title) + ' ↗</a>' : '<span></span>';
- host.innerHTML = '<article><div class="detail-heading"><span class="eyebrow">PROJECT / ' + String(index+1).padStart(2,'0') + (project.placeholder ? ' · 콘텐츠 준비 중' : '') + '</span>' + (project.status ? '<span class="planning-status">' + escape(project.status) + '</span>' : '') + '<h1>' + escape(project.title) + '</h1>' + (project.subtitle ? '<p class="research-subtitle">' + escape(project.subtitle) + '</p>' : '') + '<p>' + escape(project.summary) + '</p>' + tags(project.categories) + '</div>' + (project.image ? '<div class="detail-placeholder">' + image(project,'detail-cover') + (project.placeholder ? '<span class="placeholder-label" aria-hidden="true">PROJECT IMAGE</span>' : '') + '</div>' : '') + (info.length ? '<dl class="detail-info">' + info.map(({label,value,paired}) => '<div class="detail-meta-item' + (paired ? ' is-paired' : '') + '"><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' : '') + (sections ? '<div class="detail-body">' + sections + '</div>' : '') + '<nav class="project-pagination" aria-label="인접 프로젝트">' + neighbor(projects[index-1],'← 이전 프로젝트') + neighbor(projects[index+1],'다음 프로젝트 →') + '</nav></article><div class="section-action"><a class="button button-secondary" href="index.html">프로젝트 목록으로 돌아가기 ↗</a></div>';
+ host.innerHTML = '<article><div class="detail-heading"><span class="eyebrow">PROJECT / ' + String(index+1).padStart(2,'0') + (project.placeholder ? ' · 콘텐츠 준비 중' : '') + '</span>' + (project.status ? '<span class="planning-status">' + escape(project.status) + '</span>' : '') + '<h1>' + escape(project.title) + '</h1>' + (project.subtitle ? '<p class="research-subtitle">' + escape(project.subtitle) + '</p>' : '') + '<p>' + escape(project.summary) + '</p>' + tags(project.categories) + '</div>' + headerImage + (info.length ? '<dl class="detail-info">' + info.map(({label,value,paired}) => '<div class="detail-meta-item' + (paired ? ' is-paired' : '') + '"><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' : '') + (sections ? '<div class="detail-body">' + sections + '</div>' : '') + '<nav class="project-pagination" aria-label="인접 프로젝트">' + neighbor(projects[index-1],'← 이전 프로젝트') + neighbor(projects[index+1],'다음 프로젝트 →') + '</nav></article><div class="section-action"><a class="button button-secondary" href="index.html">프로젝트 목록으로 돌아가기 ↗</a></div>';
  window.PlanningUI?.init(host);
 })();
