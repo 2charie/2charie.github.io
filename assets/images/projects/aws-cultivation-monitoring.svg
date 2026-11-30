@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">AWS 재배환경 모니터링 데모</title>
+  <desc id="desc">제공된 데모 화면의 구성을 바탕으로 재구성한 그림. 가상 측정값은 온도 23.7도, 상대 습도 24.8퍼센트, 급수 정상이다. 온습도 선은 화면의 추이를 단순화한 것이다.</desc>
+  <rect width="1200" height="900" fill="#eef3ee"/>
+  <g font-family="Pretendard, Malgun Gothic, Noto Sans CJK KR, sans-serif">
+    <text x="56" y="66" font-size="22" font-weight="650" letter-spacing="2" fill="#42695b">AWS ACADEMY DEMO</text>
+    <text x="56" y="135" font-size="52" font-weight="750" fill="#1d352d">재배환경 모니터링</text>
+    <text x="56" y="182" font-size="24" fill="#466357">센서 EC2 → 모니터링 EC2</text>
+    <g fill="#fbfdfb" stroke="#d0ddd3" stroke-width="2">
+      <rect x="56" y="220" width="350" height="166" rx="18"/>
+      <rect x="425" y="220" width="350" height="166" rx="18"/>
+      <rect x="794" y="220" width="350" height="166" rx="18"/>
+      <rect x="56" y="414" width="656" height="410" rx="18"/>
+      <rect x="730" y="414" width="414" height="410" rx="18"/>
+    </g>
+    <g fill="#466357" font-size="24" font-weight="650">
+      <text x="83" y="264">온도</text>
+      <text x="452" y="264">상대 습도</text>
+      <text x="821" y="264">급수 상태</text>
+    </g>
+    <g fill="#1d352d" font-size="48" font-weight="750">
+      <text x="83" y="325">23.7<tspan font-size="29"> °C</tspan></text>
+      <text x="452" y="325">24.8<tspan font-size="29"> %</tspan></text>
+      <text x="821" y="325">정상</text>
+    </g>
+    <g font-size="22" font-weight="650">
+      <text x="83" y="359" fill="#277058">정상 범위</text>
+      <text x="452" y="359" fill="#9b4b27">설정 범위 이탈</text>
+      <text x="821" y="359" fill="#277058">급수 상태 정상</text>
+    </g>
+    <g fill="#1d352d" font-size="26" font-weight="750">
+      <text x="88" y="466">시간별 변화</text>
+      <text x="760" y="466">이상 알림</text>
+    </g>
+    <g fill="#466357" font-size="21" font-weight="650">
+      <text x="88" y="513">온도 추이 (°C)</text>
+      <text x="88" y="665">습도 추이 (%)</text>
+    </g>
+    <g fill="#eef5ef">
+      <rect x="88" y="552" width="591" height="53"/>
+      <rect x="88" y="701" width="591" height="52"/>
+    </g>
+    <g fill="none" stroke="#d0ddd3" stroke-width="2" stroke-dasharray="7 7">
+      <path d="M88 552h591M88 605h591M88 701h591M88 753h591"/>
+    </g>
+    <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#2d7d68" d="M88 575l54 2 52 2 54-3 34 1 18-38 28 2 31-3 18 42 48 2 47 1 27-2 16 35 26 3 32-4 18-30 53-3 35-1"/>
+      <path stroke="#6283a9" d="M88 730l54-2 52 3 54-3 55 2 55-1 51-3 44 1 44 1 26-31 31-3 28 3 22 68 25 4 25-2 24 4"/>
+    </g>
+    <circle cx="679" cy="581" r="5" fill="#2d7d68"/>
+    <circle cx="679" cy="771" r="5" fill="#6283a9"/>
+    <rect x="760" y="500" width="354" height="116" rx="12" fill="#fcf4eb" stroke="#e8cbb2" stroke-width="2"/>
+    <rect x="760" y="634" width="354" height="136" rx="12" fill="#eef5ef" stroke="#d0ddd3" stroke-width="2"/>
+    <text x="781" y="536" font-size="24" font-weight="700" fill="#9b4b27">습도 하한 미달</text>
+    <text x="781" y="573" font-size="21" fill="#794b35">현재 24.8% · 설정 하한 40%</text>
+    <text x="781" y="674" font-size="23" font-weight="700" fill="#42695b">해제된 알림</text>
+    <text x="781" y="711" font-size="20" fill="#466357">습도 상한 초과 · 온도 하한 미달</text>
+    <text x="781" y="745" font-size="20" fill="#466357">물 보충 필요</text>
+    <text x="56" y="870" font-size="20" fill="#466357">데모 화면을 바탕으로 재구성 · 가상 센서 데이터</text>
+  </g>
+</svg>
