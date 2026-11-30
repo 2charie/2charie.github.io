@@ -103,7 +103,12 @@ const paragraphs=[
    await choose('전체');await checkFilter('전체');assert(!new URL(page.url()).searchParams.has('tag'));
    await page.goBack();await checkFilter('웹 분석');await page.goBack();await checkFilter('심리학');
    await page.goForward();await checkFilter('웹 분석');await page.goForward();await checkFilter('전체');
-   await choose('클라우드');await checkFilter('클라우드');await page.locator('[data-reset]').click();await checkFilter('전체');
+   const emptyTag = await page.evaluate(() => {
+     const usedTags = new Set(PORTFOLIO.projects.flatMap(project => project.categories));
+     return PORTFOLIO.categories.find(tag => !usedTags.has(tag));
+   });
+   assert(emptyTag, 'Expected at least one category without projects for the empty-state check');
+   await choose(emptyTag);await checkFilter(emptyTag);await page.locator('[data-reset]').click();await checkFilter('전체');
    assert(!new URL(page.url()).searchParams.has('tag'));
    for(const query of ['', '?tag=invalid','?tag=%E0%A4%A']){await page.goto(base+'/projects/index.html'+query);await checkFilter('전체');}
    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
