@@ -149,10 +149,7 @@
                                     position:relative}
                                     .project-image-wrap img{
                                       height:100%;
-                                      object-fit:cover;
-                                      transition:transform 250ms ease}
-                                      .project-card:hover img{
-                                        transform:scale(1.025)}
+                                      object-fit:contain}
                                         .placeholder-label{
                                           position:absolute;
                                           inset:0;
