@@ -1,0 +1,47 @@
+[data-project-kind="cultivation"] .research-flow {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+[data-project-kind="cultivation"] .research-flow li {
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+[data-project-kind="cultivation"] .research-flow li:not(:last-child)::after {
+  content: '→' / '';
+  top: 50%;
+  right: calc(-1 * var(--space-5));
+  bottom: auto;
+  left: auto;
+  width: var(--space-5);
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+[data-project-kind="cultivation"] .research-flow h3 {
+  margin-bottom: var(--space-1);
+}
+
+[data-project-kind="cultivation"] .research-flow p {
+  color: #514f48;
+}
+
+@media (max-width: 600px) {
+  [data-project-kind="cultivation"] .research-flow {
+    grid-template-columns: 1fr;
+  }
+
+  [data-project-kind="cultivation"] .research-flow li:not(:last-child)::after {
+    content: '↓' / '';
+    top: auto;
+    right: auto;
+    bottom: calc(-1 * var(--space-5));
+    left: var(--space-3);
+    height: var(--space-5);
+    transform: none;
+    line-height: var(--space-5);
+  }
+}
